@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+- New skill `human-ui`: a workflow and craft reference (swap test, generic patterns and better choices, process) for interfaces that look designed for the product instead of templated, plus `scan.ps1`, an offline advisory scanner for generic-template patterns (purple and indigo gradients, glass blur, oversized radii and shadows, emoji icons, hover-scale, `transition: all`, cliche copy, placeholder people, palette, type-scale and radius sprawl). PowerShell only, read-only, works in Constrained Language Mode.
+- Wired through the kit: `frontend-ui-ux`, the `ui-reviewer` agent, and the `flutter-dart`, `php-wordpress`, `android-root-modules`, `selfhosted-containers`, `dotnet-csharp`, `python-development` and `game-server-tooling` skills point to it; the global rules block gains a short "User interfaces" section (real content only, no invented testimonials or logos).
+- Doctor checks `scan.ps1`; the self-test covers the scanner. Documented in `docs/human-ui.md`.
+
 ## 1.7.0
 
 - `frontend-ui-ux` rebuilt around professional, natural-feeling UI: a workflow and definition of done, with new on-demand references for design foundations (tokens, hierarchy, spacing, type, colour), natural interaction (feedback, motion, forms, states, wording) and a browser review procedure.

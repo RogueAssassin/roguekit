@@ -32,3 +32,4 @@ Applies to small Python (or Node) services shipped as `Dockerfile`/`Containerfil
 `docker compose config` (or `podman compose config`) for syntax, build the image, run tests inside or beside it, start it, check the health endpoint and logs, then test update and rollback on a scratch copy. Say which of these you could not run (often there is no engine on the Windows dev box). Never run against a production host without approval.
 
 See the `linux-server-admin` skill for host-level work and `python-development` for code quality.
+- For dashboards and admin consoles, use the `human-ui` skill: dense, honest, product-specific interfaces rather than generic template styling.

@@ -17,9 +17,10 @@ description: Use for building or polishing web pages and UI: professional visual
 - `references/ui-review.md`: browser review pass, scoring and report format. Read when reviewing or before calling a page done.
 - `references/quality-and-performance.md`: verification commands, common errors, speed. Measure before changing.
 
-For a new visual direction (style, personality), also use the `frontend-design` skill if installed. For an independent review, use the `ui-reviewer` agent.
+For a new visual direction (style, personality), also use the `frontend-design` skill if installed, together with `human-ui` so the result suits the brand instead of a generic template. For an independent review, use the `ui-reviewer` agent.
 
 ## Done means
 - Works at 375px and 1440px without horizontal scroll; keyboard usable with visible focus; WCAG 2.2 AA contrast.
 - Loading, empty, error and success states exist where relevant; reduced motion respected.
 - No new console errors; no unnecessary dependencies or client-side JavaScript.
+- The styling is specific to this product, not generic template styling: the `human-ui` scanner has been run on the changed files and each flag fixed or justified.

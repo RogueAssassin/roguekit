@@ -28,3 +28,4 @@ nginx + PHP-FPM: `try_files`, deny access to dotfiles, `xmlrpc.php` and uploads 
 
 ## Releases
 Bump the version in the plugin header/`style.css`, constant, `readme.txt`/changelog and any update manifest together; zip without dev files; record checksums; follow the repo's upload instructions.
+- When building or restyling themes, blocks or admin screens, use the `human-ui` skill so the result suits the site and brand rather than a generic template.

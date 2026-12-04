@@ -11,3 +11,4 @@ description: Use for dedicated game server managers, installers, configuration p
 - Use RCON/API interfaces according to documented protocol behaviour; handle timeouts, authentication and reconnects safely.
 - Rotate logs with bounded retention and preserve diagnostics needed to troubleshoot failures.
 - Test packaging and upgrade paths, not just compilation. Document recovery and rollback steps.
+- For manager or dashboard UIs, use the `human-ui` skill: clear, dense, product-specific interfaces.

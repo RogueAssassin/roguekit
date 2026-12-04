@@ -31,6 +31,10 @@ These instructions apply across projects. Project-level `CLAUDE.md` files and mo
 - Do not rewrite shared history or force-push without explicit approval.
 - Keep changes scoped to the requested task and respect the repository's branching/release process.
 
+## User interfaces
+- Design for this product and its users: take colours, tone and vocabulary from the brand and existing screens, not from generic template styling. Use the `human-ui` skill (with `frontend-ui-ux` for web) and its scanner.
+- Never invent testimonials, customer logos, statistics or people. Use real content or clearly marked placeholders.
+
 ## Security and privacy
 - Never expose, copy into output, or commit credentials, tokens, private keys, certificates, connection strings, or secret files.
 - Do not read or print `.env`, secret stores, credential files, or production data unless strictly necessary and explicitly authorised.

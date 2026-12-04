@@ -25,3 +25,4 @@ Profile in profile mode (DevTools): jank in frame timings, rebuild counts, memor
 
 ## Release
 Version in `pubspec.yaml` (`version: x.y.z+build`) in step with changelog and any version matrix; signing keys and keystores never in the repo; state which platforms were actually built and tested.
+- When building or restyling UI, use the `human-ui` skill (brand-derived palette, consistent scales, specific copy, no generic template styling).

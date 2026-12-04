@@ -305,6 +305,34 @@ Check 'map: status notices a changed file' ((MapRun '-Action Status' $false) -ma
 Remove-Item -LiteralPath $proj -Recurse -Force -ErrorAction SilentlyContinue
 
 # --------------------------------------------------------------------------------------------------
+Section 'human-ui (scan.ps1) on temporary sample UI files'
+$ScanScript = Join-Path $Plugin 'skills\human-ui\scripts\scan.ps1'
+$uiBad = Join-Path ([System.IO.Path]::GetTempPath()) ('rk_uibad_' + [guid]::NewGuid().ToString('N'))
+$uiOk = Join-Path ([System.IO.Path]::GetTempPath()) ('rk_uiok_' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $uiBad, $uiOk | Out-Null
+$emojiRocket = [string][char]0xD83D + [char]0xDE80
+[System.IO.File]::WriteAllText((Join-Path $uiBad 'page.html'), ("<h1>Unlock the power of seamless work</h1>`n<button>" + $emojiRocket + " Get started</button>`n<p>Jane Doe, CEO at Acme Inc</p>`n"), (New-Object System.Text.UTF8Encoding($false)))
+Set-Content -LiteralPath (Join-Path $uiBad 'style.css') -Value @('.hero { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%); }', '.card { backdrop-filter: blur(16px); border-radius: 28px; box-shadow: 0 25px 60px rgba(0,0,0,.25); transition: all .3s; }', '.glow { animation: pulse 2s infinite; }', 'body { font-family: Inter, sans-serif; }')
+Set-Content -LiteralPath (Join-Path $uiOk 'style.css') -Value @(':root { --brand: #0b6e7f; --ink: #16222c; }', 'body { font-family: "Source Sans 3", Georgia, serif; color: var(--ink); }', '.panel { border: 1px solid #d8d2c4; border-radius: 6px; transition: background-color .12s; }')
+Set-Content -LiteralPath (Join-Path $uiOk 'page.html') -Value @('<h1>Rack RK-MDF-01</h1><p>37 of 45 units used.</p>')
+function ScanRun([string]$Target, [bool]$Clm, [string]$Extra = '') {
+    if ($Clm) { return (powershell -NoProfile -NonInteractive -Command ('$ExecutionContext.SessionState.LanguageMode = "ConstrainedLanguage"; & "' + $ScanScript + '" -Path "' + $Target + '" ' + $Extra) 2>&1 | Out-String) }
+    return (powershell -NoProfile -NonInteractive -Command ('& "' + $ScanScript + '" -Path "' + $Target + '" ' + $Extra) 2>&1 | Out-String)
+}
+$o = ScanRun $uiBad $false
+foreach ($rule in 'gradient-purple', 'glass', 'radius', 'shadow', 'emoji-icon', 'transition-all', 'animation', 'copy', 'placeholder') {
+    Check "scan flags $rule in the bad sample" ($o -match ('\[' + $rule + '\]'))
+}
+Check 'scan banner shows a weighted total' ($o -match 'Weighted total: \d+')
+Check 'scan reports a clean sample as clean' ((ScanRun $uiOk $false) -match 'No generic-template patterns found')
+Check 'scan works in constrained language mode' ((ScanRun $uiBad $true) -match '\[gradient-purple\]')
+powershell -NoProfile -NonInteractive -Command ('& "' + $ScanScript + '" -Path "' + $uiBad + '" -Strict') *> $null
+Check 'scan -Strict exits 1 above the threshold' ($LASTEXITCODE -eq 1)
+powershell -NoProfile -NonInteractive -Command ('& "' + $ScanScript + '" -Path "' + $uiOk + '" -Strict') *> $null
+Check 'scan -Strict exits 0 for the clean sample' ($LASTEXITCODE -eq 0)
+Remove-Item -LiteralPath $uiBad, $uiOk -Recurse -Force -ErrorAction SilentlyContinue
+
+# --------------------------------------------------------------------------------------------------
 if ($Online) {
     Section 'lookup.ps1 against live public APIs (-Online)'
     $r = (powershell -NoProfile -NonInteractive -File $Lookup -Kind Package -Ecosystem npm -Name express 2>&1 | Out-String)

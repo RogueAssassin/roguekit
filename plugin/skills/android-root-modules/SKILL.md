@@ -23,3 +23,4 @@ Target and compile SDK per the project's Gradle files; request the minimum permi
 
 ## Updates and releases
 `update.json` (version, versionCode, zipUrl, changelog) must match `module.prop`; versionCode strictly increases; publish the zip with a checksum; keep CHANGELOG in step; test install, upgrade and uninstall paths on a spare device when possible. PRs for compatibility fixes should say which devices/Android versions were actually tested.
+- For companion app or module UI, use the `human-ui` skill: native-feeling, brand-specific, no generic template styling.
