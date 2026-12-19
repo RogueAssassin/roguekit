@@ -11,7 +11,7 @@ How to use any skill: describe the task normally, or name it ("use the dotnet-cs
 | `plan-and-verify` | Non-trivial features, fixes or refactors: plan, failing test first, implement, independent review, final verification. | "Use plan-and-verify to add retry logic to the sync service." |
 | `session-handoff` | Saving a compact handoff note before `/clear` or `/compact`, and resuming from it later. Default file `.roguekit/handoff.md`. | "Write a handoff before I clear." / "Resume from the handoff." |
 | `context-budget` | Finding what is eating context (instructions, skills, MCP servers, tool output) and picking the smallest fix. | "This session feels slow and expensive; run context-budget." |
-| `token-efficiency` | Token-aware habits for long sessions: targeted reads, bounded output, fewer subagents. | "We have a big refactor; keep token use low." |
+| `token-efficiency` | Token-aware habits for long sessions: targeted reads, bounded output, fewer subagents. Includes `run-quiet.ps1`, which runs a build or test and shows only errors, a warning count and the summary, saving the full log. | "We have a big refactor; keep token use low." |
 | `model-routing` | Deciding when to stay on Sonnet and when to escalate to Opus (or `opusplan`). | "Should this migration design be on Opus?" |
 | `mcp-plugins` | Choosing, vetting, auditing and troubleshooting MCP servers and plugins. | "Which MCP server would help test this UI, and what does it cost in context?" |
 | `graphify-guide` | Whether and how to use Graphify (knowledge graph) on a large codebase. | "Is Graphify worth it for this repo?" |

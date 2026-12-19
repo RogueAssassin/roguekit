@@ -3,7 +3,7 @@ name: python-development
 description: Use for Python applications, libraries, APIs, automation, packaging, typing and testing.
 ---
 # Python development
-- Inspect Python version, virtual environment, dependency manager, project layout and existing style first. Check for a local `.venv\Scripts\python.exe` before running scripts so global environments are not scanned; test with `pytest` or `python -m unittest`.
+- Inspect Python version, virtual environment, dependency manager, project layout and existing style first. Check for a local `.venv\Scripts\python.exe` before running scripts so global environments are not scanned; test with `pytest` or `python -m unittest`. For long or noisy output, run it through `<skill dir>/../token-efficiency/scripts/run-quiet.ps1 <command>` (errors and summary only, full log saved).
 - Use type hints and clear interfaces consistent with the project; avoid unnecessary abstractions.
 - Use context managers for resources and handle exceptions specifically.
 - Use async only when supported by the execution model and beneficial for I/O concurrency.

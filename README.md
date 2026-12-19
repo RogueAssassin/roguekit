@@ -24,7 +24,7 @@ Skills load on demand. Claude picks them when the task matches their description
 | `session-handoff` | Save or resume a compact handoff note before `/clear` or when pausing |
 | `context-budget` | Diagnose what is eating your context and pick the smallest fix |
 | `model-routing` | When to stay on Sonnet and when to escalate to Opus |
-| `token-efficiency` | Token-aware workflow for long or heavy sessions |
+| `token-efficiency` | Token-aware workflow for long or heavy sessions, with a script that trims build and test output to the errors |
 | `mcp-plugins` | Choosing, vetting, auditing MCP servers and plugins |
 | `graphify-guide` | When and how to use Graphify on large codebases |
 | `dotnet-csharp`, `java-development`, `python-development`, `rust-oxide-carbon`, `powershell-windows` | Language and platform guidance |

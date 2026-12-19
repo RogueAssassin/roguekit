@@ -1,6 +1,6 @@
 ---
 name: token-efficiency
-description: Use when planning or performing Claude Code work where context size, token usage, long sessions, tool output, repeated reads, agent fan-out or usage limits matter. Invoke explicitly with /token-efficiency when needed.
+description: Use when planning or performing Claude Code work where context size, token usage, long sessions, tool output, noisy build or test output, repeated reads, agent fan-out or usage limits matter. Includes a script that trims build and test output to the errors.
 ---
 # Token-efficient Claude Code workflow
 
@@ -16,6 +16,11 @@ description: Use when planning or performing Claude Code work where context size
 - Exclude generated/dependency/build folders from exploration: `.git`, `node_modules`, `bin`, `obj`, `dist`, `build`, `coverage`, `.venv`, `packages`, `target`, and large binary/artifact directories unless the task explicitly concerns them.
 - Never dump entire repositories, lockfiles, minified bundles, binaries, or huge logs into the conversation.
 - Bound command output (`--max-count`, `Select-Object -First`, `-Tail`, targeted filters). Save bulky output to a temporary file and extract only relevant excerpts.
+
+## Noisy builds and tests
+Run them through `scripts/run-quiet.ps1` in this skill folder:
+`powershell -NoProfile -File <skill dir>/scripts/run-quiet.ps1 dotnet test --nologo`
+It prints distinct errors with a few lines of detail, a warning count and the summary, keeps the exit code, and saves the full output to a log whose path it prints. Read that log with a search or a line range only if the trimmed view is not enough. `-From <log>` trims a log you already have.
 
 ## Keep context useful
 - Reuse findings already established in the current session; do not reread unchanged files without a reason.

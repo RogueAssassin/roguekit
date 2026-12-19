@@ -3,7 +3,7 @@ name: dotnet-csharp
 description: Use for C#, .NET, ASP.NET Core, EF Core, Windows desktop applications, libraries, services, and Microsoft development tooling.
 ---
 # .NET and C#
-- Inspect solution/project files, target frameworks (.NET 8 / .NET 10), SDK, nullable settings, analyzers and existing architecture first. Use `dotnet build`, `dotnet test`, `dotnet run`.
+- Inspect solution/project files, target frameworks (.NET 8 / .NET 10), SDK, nullable settings, analyzers and existing architecture first. Use `dotnet build`, `dotnet test`, `dotnet run`. For long or noisy output, run it through `<skill dir>/../token-efficiency/scripts/run-quiet.ps1 <command>` (errors and summary only, full log saved).
 - Follow the repository's language version and established dependency-injection and service-lifetime conventions.
 - Use async/await for asynchronous I/O; avoid sync-over-async and use CancellationToken where appropriate.
 - Validate inputs, preserve useful exception context, and use structured logging without secrets.

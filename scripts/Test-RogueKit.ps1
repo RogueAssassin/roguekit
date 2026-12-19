@@ -358,6 +358,27 @@ Remove-Item -LiteralPath $uiNew -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $uiBad, $uiOk -Recurse -Force -ErrorAction SilentlyContinue
 
 # --------------------------------------------------------------------------------------------------
+Section 'token-efficiency (run-quiet.ps1) on a fake build'
+$Quiet = Join-Path $Plugin 'skills\token-efficiency\scripts\run-quiet.ps1'
+$rq = Join-Path ([System.IO.Path]::GetTempPath()) ('rk_rq_' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $rq | Out-Null
+$fake = Join-Path $rq 'fake.ps1'
+Set-Content -LiteralPath $fake -Value @('param([string]$c, [int]$rc = 1)', '1..80 | ForEach-Object { "restoring package $_ ... ok" }', '"Program.cs(3,1): error CS1002: ; expected [$c]"', '"Program.cs(3,1): error CS1002: ; expected [$c]"', '"   at detail line"', '"warning CS0168: unused variable"', '"    0 Error(s) elsewhere"', '"Failed:     1, Passed:     9"', 'exit $rc')
+$rqLog = Join-Path $rq 'full.log'
+$o = (powershell -NoProfile -NonInteractive -File $Quiet -Log $rqLog powershell -NoProfile -File $fake -c Release 2>&1 | Out-String)
+$rc = $LASTEXITCODE
+Check 'run-quiet passes the exit code through' ($rc -eq 1)
+Check 'run-quiet keeps command flags and shows the error once' (([regex]::Matches($o, 'error CS1002: ; expected \[Release\]')).Count -eq 1)
+Check 'run-quiet drops the noise lines' ($o -notmatch 'restoring package')
+Check 'run-quiet shows warnings and the summary' ($o -match 'Warnings: 1 distinct' -and $o -match 'Failed:\s+1')
+Check 'run-quiet saves the full output' ((Get-Content -LiteralPath $rqLog -Raw) -match 'restoring package 80')
+$o = (powershell -NoProfile -NonInteractive -Command ('$ExecutionContext.SessionState.LanguageMode = "ConstrainedLanguage"; & "' + $Quiet + '" -From "' + $rqLog + '"') 2>&1 | Out-String)
+Check 'run-quiet trims a saved log in constrained language mode' ($o -match 'error CS1002' -and $o -notmatch 'restoring package')
+$null = (powershell -NoProfile -NonInteractive -File $Quiet no-such-command-zzz 2>&1 | Out-String)
+Check 'run-quiet reports a missing command with exit 127' ($LASTEXITCODE -eq 127)
+Remove-Item -LiteralPath $rq -Recurse -Force -ErrorAction SilentlyContinue
+
+# --------------------------------------------------------------------------------------------------
 if ($Online) {
     Section 'lookup.ps1 against live public APIs (-Online)'
     $r = (powershell -NoProfile -NonInteractive -File $Lookup -Kind Package -Ecosystem npm -Name express 2>&1 | Out-String)

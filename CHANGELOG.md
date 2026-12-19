@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0
+
+- `token-efficiency` gains `run-quiet.ps1`: runs a build or test (or reads an existing log), shows distinct errors, a warning count and the summary, passes the exit code through and saves the full output to a temp log (newest 20 kept). The .NET, Java and Python skills point to it.
+
 ## 1.9.0
 
 - `human-ui` scanner: now reads `.js .ts .mjs` (markup and copy built in scripts); new flags for second-round defaults (gradient text, fade-up entrances, tracked capitals labels, accented headline word, middle-dot strings, arrow links, decorative numbering, removed focus outline, vague errors, common default colour schemes, missing reduced-motion handling).
