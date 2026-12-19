@@ -330,6 +330,31 @@ powershell -NoProfile -NonInteractive -Command ('& "' + $ScanScript + '" -Path "
 Check 'scan -Strict exits 1 above the threshold' ($LASTEXITCODE -eq 1)
 powershell -NoProfile -NonInteractive -Command ('& "' + $ScanScript + '" -Path "' + $uiOk + '" -Strict') *> $null
 Check 'scan -Strict exits 0 for the clean sample' ($LASTEXITCODE -eq 0)
+
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$dot = [string][char]0x00B7
+$arrow = [string][char]0x2192
+$uiNew = Join-Path ([System.IO.Path]::GetTempPath()) ('rk_uinew_' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $uiNew | Out-Null
+[System.IO.File]::WriteAllText((Join-Path $uiNew 'view.js'), ("el.innerHTML = '<h1>Ship <span class=`"text-accent`">faster</span></h1>';`nel.innerHTML += '<p>Fast $dot Secure $dot Simple</p><a href=`"#`">Read more $arrow</a>';`nel.innerHTML += '<b>01</b><b>02</b><b>03</b>';`ntoast('Something went wrong');`n"), $utf8)
+[System.IO.File]::WriteAllText((Join-Path $uiNew 'look.css'), "body { background: #f4f1ea; }`n.tag { text-transform: uppercase; letter-spacing: .12em; color: #d97757; }`n.title { background-clip: text; }`ninput { outline: none; }`n.hero { animation: fade-up .6s; }`n@keyframes fade-up { from { opacity: 0 } }`n", $utf8)
+$o = ScanRun $uiNew $false
+foreach ($rule in 'accent-word', 'dot-meta', 'arrow-cta', 'numbered-markers', 'generic-error', 'eyebrow', 'gradient-text', 'focus-removed', 'fade-up', 'default-look', 'reduced-motion') {
+    Check "scan flags $rule" ($o -match ('\[' + $rule + '\]'))
+}
+$o = ScanRun $uiNew $false '-Tokens'
+Check 'scan -Tokens summarises design values without findings' ($o -match 'Colours \(2 distinct\)' -and $o -notmatch 'Weighted total')
+$baseFile = Join-Path $uiNew 'base.txt'
+$null = ScanRun $uiNew $false ('-SaveBaseline "' + $baseFile + '"')
+Check 'scan -Baseline reports nothing for unchanged files' ((ScanRun $uiNew $false ('-Baseline "' + $baseFile + '"')) -match 'No generic-template patterns found.*already in the baseline')
+Add-Content -LiteralPath (Join-Path $uiNew 'look.css') -Value '.x { transition: all 1s; }'
+$o = ScanRun $uiNew $false ('-Baseline "' + $baseFile + '"')
+Check 'scan -Baseline reports only the new finding' ($o -match '\[transition-all\]' -and $o -notmatch '\[eyebrow\]')
+Set-Content -LiteralPath (Join-Path $uiNew '.human-ui-ignore') -Value @('# intentional', 'eyebrow', 'focus-removed look.css')
+Add-Content -LiteralPath (Join-Path $uiNew 'look.css') -Value @('/* human-ui-ignore: glass -- one overlay */', '.o { backdrop-filter: blur(4px); }')
+$o = ScanRun $uiNew $false
+Check 'scan honours inline and file ignores' ($o -notmatch '\[(eyebrow|focus-removed|glass)\]' -and $o -match 'ignored by comment')
+Remove-Item -LiteralPath $uiNew -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $uiBad, $uiOk -Recurse -Force -ErrorAction SilentlyContinue
 
 # --------------------------------------------------------------------------------------------------

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0
+
+- `human-ui` scanner: now reads `.js .ts .mjs` (markup and copy built in scripts); new flags for second-round defaults (gradient text, fade-up entrances, tracked capitals labels, accented headline word, middle-dot strings, arrow links, decorative numbering, removed focus outline, vague errors, common default colour schemes, missing reduced-motion handling).
+- `-Tokens` summarises the design values in use without reading stylesheets; `-SaveBaseline` / `-Baseline` report only new findings; inline `human-ui-ignore` comments and a `.human-ui-ignore` file keep intentional choices.
+- `wwwroot` is now scanned (except `wwwroot/lib`).
+- Skill, craft reference and `ui-reviewer` agent updated to match.
+
 ## 1.8.0
 
 - New skill `human-ui`: a workflow and craft reference (swap test, generic patterns and better choices, process) for interfaces that look designed for the product instead of templated, plus `scan.ps1`, an offline advisory scanner for generic-template patterns (purple and indigo gradients, glass blur, oversized radii and shadows, emoji icons, hover-scale, `transition: all`, cliche copy, placeholder people, palette, type-scale and radius sprawl). PowerShell only, read-only, works in Constrained Language Mode.

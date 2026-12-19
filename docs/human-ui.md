@@ -12,8 +12,20 @@ Helps interfaces look designed for a specific product instead of interchangeable
 powershell -NoProfile -File scan.ps1 -Path E:\site\src
 powershell -NoProfile -File scan.ps1 -Path .\styles.css -Top 8
 powershell -NoProfile -File scan.ps1 -Path .\src -Strict -MaxWeight 12   # exit code 1 above the weight
+powershell -NoProfile -File scan.ps1 -Path .\src -Tokens                 # colours, fonts, sizes, radii, shadows in use
+powershell -NoProfile -File scan.ps1 -Path .\src -SaveBaseline base.txt  # record what is there today
+powershell -NoProfile -File scan.ps1 -Path .\src -Baseline base.txt      # report only what is new
 ```
-It reads `.css .scss .less .html .htm .vue .svelte .jsx .tsx .php .cshtml .razor .astro` files, skips dependency and build folders, and writes nothing. Windows PowerShell 5.1 only; no network; works in Constrained Language Mode.
+It reads `.css .scss .less .html .htm .vue .svelte .jsx .tsx .js .ts .mjs .php .cshtml .razor .astro` files and skips dependency, build, minified, test and `wwwroot\lib` files. It writes only the baseline file you ask for. Windows PowerShell 5.1 only; no network; works in Constrained Language Mode.
+
+`-Tokens` saves context: a few lines instead of reading whole stylesheets.
+
+### Keeping an intentional choice
+- On the line or the line above: `human-ui-ignore: radius,shadow -- brand cards`
+- Anywhere in a file, for the whole file: `human-ui-ignore-file: animation -- live status`
+- In `.human-ui-ignore` at the scanned folder, one `rule [path wildcard]` per line: `eyebrow`, or `radius marketing\*`
+
+The report says how many findings were ignored or already in the baseline. Baselines match on rule, file and line text, so moving a line does not report it again.
 
 | Flag | What it looks for |
 |---|---|
@@ -28,7 +40,15 @@ It reads `.css .scss .less .html .htm .vue .svelte .jsx .tsx .php .cshtml .razor
 | copy | marketing cliches ("unlock the power", "seamless", "elevate", ...) |
 | placeholder | lorem ipsum, "John Doe", "Acme Inc" |
 | center-heavy, em-dash | heavy centred text, many em dashes in page text |
-| project checks | palette sprawl (24+ colours), type scale drift (12+ sizes), radius drift (6+), stock-fonts-only |
+| gradient-text | gradient-filled text |
+| fade-up | scroll or entrance fade-up effects |
+| eyebrow | tracked-out capitals labels (also flags some legitimate table headers) |
+| accent-word | one headline word styled differently |
+| dot-meta, arrow-cta | middle-dot detail strings, arrows appended to link or button text |
+| numbered-markers | three or more 01 / 02 / 03 markers in a file |
+| focus-removed | `outline: none` with no visible focus replacement nearby |
+| generic-error | "Something went wrong", "Oops" |
+| project checks | palette-sprawl (over 24 colours), type-drift (over 12 sizes), radius-drift (over 6), stock-fonts, reduced-motion, default-look (cream + terracotta, or near-black + acid green) |
 
 Results are weighted and banded (minor, notable, heavy). Every flag is a prompt to decide: keep what is intentional and say why (for example, a pulse that marks a live port is fine).
 

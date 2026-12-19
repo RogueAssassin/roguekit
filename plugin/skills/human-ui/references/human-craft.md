@@ -27,6 +27,18 @@ Cover the logo and product name. Could this page belong to any of a hundred othe
 | Dark mode as inverted default, neon accents on near-black | A designed second palette with softened colour and checked contrast |
 | Every section the same height, padding and background | Rhythm: dense areas next to open ones; spacing from a scale, varied on purpose |
 
+## Second-round defaults
+Removing the obvious tells often lands on the next set of habits. Treat these as defaults too, unless the brand asks for them:
+- Cream background, high-contrast serif and a terracotta accent; or near-black with one acid accent.
+- Hairline rules, zero radius and newspaper columns applied to content that is not editorial.
+- A tracked-out capitals label above every heading; one headline word in a different colour or italic.
+- Details joined with middle dots; an arrow on every link; monospace for any small number.
+- 01 / 02 / 03 beside things that are not a sequence.
+- The same fade-up as each section scrolls in; every card reacting to hover.
+- Product screens: "+12% from last month" tiles nobody asked for, "No items yet" with no next step, "Something went wrong" toasts.
+
+Ask of each choice: would I have done this for any similar page? If yes, it came from habit, not from the product.
+
 ## What natural looks like
 - **A point of view.** A small number of decisive choices repeated consistently beat many decorative ones.
 - **Restraint.** One accent colour, a neutral ramp tinted toward the brand hue, status colours used only for status.
@@ -37,11 +49,11 @@ Cover the logo and product name. Could this page belong to any of a hundred othe
 - **Honest imperfection is fine.** A slightly irregular layout that suits the content beats a flawless template.
 
 ## Process for building or restyling
-1. Gather inputs (above) and write the product's design decisions.
+1. Gather inputs (above; `scan.ps1 -Tokens` lists the values already in use) and write the product's design decisions, in the project's `DESIGN.md` if it has or wants one.
 2. Build structure and content with real text before any styling.
 3. Apply tokens: palette from the brand, type scale, spacing scale, radius scale, shadow levels (two at most).
 4. Run `scripts/scan.ps1` on the changed files; remove each flagged pattern unless there is a stated reason to keep it.
-5. Review in a real browser at phone and desktop widths (see `frontend-ui-ux` references), then re-run the scanner.
+5. Review in a real browser at phone and desktop widths (see `frontend-ui-ux` references), then re-run the scanner. Squint at a screenshot: if every block has the same size, weight and spacing, nothing leads.
 6. In the report, list the product-specific decisions made and anything deliberately kept that the scanner flagged.
 
 ## Never

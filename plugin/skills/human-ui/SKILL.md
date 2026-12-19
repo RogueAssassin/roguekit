@@ -7,10 +7,10 @@ description: Use when building, restyling or reviewing any user interface (web, 
 Make interfaces feel designed by a person who understands the product: specific, restrained, consistent and honest. This is about quality and fit, not hiding how it was made.
 
 ## Workflow
-1. **Gather real inputs** before styling: logo and brand colours, existing screens and CSS, README or docs, real labels and data. Derive palette, tone and vocabulary from them.
-2. **Write 3 to 5 product-specific design decisions** (density, accent colour, type, radius scale, voice) and keep to them.
+1. **Gather real inputs** before styling: logo and brand colours, existing screens and CSS, README or docs, real labels and data. Derive palette, tone and vocabulary from them. Read `DESIGN.md` first if the project has one; to see existing values without reading the stylesheets, run `scan.ps1 -Path <folder> -Tokens`.
+2. **Write 3 to 5 product-specific design decisions** (density, accent colour, type, radius scale, voice) and keep to them. Offer to record them in `DESIGN.md` so later sessions match.
 3. **Build with tokens**: brand-derived palette, one type scale, one spacing scale, a small radius set, at most two shadow levels.
-4. **Scan the files you changed**: `powershell -NoProfile -File <skill dir>/scripts/scan.ps1 -Path <folder or file>`. It lists generic-template patterns with file and line (gradients in purple and indigo hues, glass blur, oversized radii, shadow-heavy cards, emoji as icons, hover-scale on everything, `transition: all`, cliché copy, palette and scale sprawl). Fix each one or state why it stays.
+4. **Scan the files you changed**: `powershell -NoProfile -File <skill dir>/scripts/scan.ps1 -Path <folder or file>`. It lists generic-template patterns with file and line, including markup built in JS. Fix each one or keep it with a reason: `human-ui-ignore: <rule> -- reason` on or above the line. In an existing project, run `-SaveBaseline <file>` before editing and `-Baseline <file>` after, so only what you added is reported.
 5. **Review in a real browser** with the `frontend-ui-ux` skill and the `ui-reviewer` agent, then re-scan.
 
 ## Load when needed (in this skill folder)
