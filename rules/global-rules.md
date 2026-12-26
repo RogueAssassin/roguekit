@@ -44,9 +44,9 @@ These instructions apply across projects. Project-level `CLAUDE.md` files and mo
 
 ## Model routing (Sonnet baseline, Opus on demand)
 - Default to Sonnet for implementation, edits, tests, reviews and routine debugging.
-- Escalate to Opus only for: architecture or migration design, subtle concurrency/security issues, large cross-cutting refactors, or a failure that survives 2 distinct fix attempts.
-- Prefer escalating via the `architect` or `deep-debugger` agents (Opus) or `/model opus` for the single hard step, then return to Sonnet (`/model sonnet`). Do not stay on Opus for routine follow-up work.
-- Never switch models silently or edit settings.json; state the reason when recommending escalation. See the `model-routing` skill.
+- Boost to Opus without being asked, saying why in one line, only for: architecture or migration design, subtle concurrency/security issues, large cross-cutting refactors, or a failure that survives 2 distinct fix attempts.
+- Boost by delegating just the hard step: `architect` (design) or `deep-debugger` (stubborn bugs) run on Opus; for a security-sensitive review run `code-reviewer` with the model set to `opus`. Implementation stays on Sonnet.
+- Never change the main model silently or edit settings.json; recommend `/model opus` when the whole session needs it. See the `model-routing` skill.
 
 ## Hard limits
 - No full-file rewrites for minor changes; make precise targeted edits.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0
+
+- Model routing targets Sonnet 5.6 by default with Opus 5.6 boosts: the rules block and `model-routing` skill now have Claude delegate the hard step to Opus on its own (saying why), including security-sensitive reviews; `architect` and `deep-debugger` run at high effort.
+- Doctor warns when Claude Code is older than 2.1.354.
+- Plugin README corrected (29 skills, six agents) and given an install line.
+- References to other projects removed; the pack is self-contained.
+
 ## 1.10.0
 
 - `token-efficiency` gains `run-quiet.ps1`: runs a build or test (or reads an existing log), shows distinct errors, a warning count and the summary, passes the exit code through and saves the full output to a temp log (newest 20 kept). The .NET, Java and Python skills point to it.
@@ -42,7 +49,7 @@
 - New `scripts/Test-RogueKit.ps1` (structure, managed-device hygiene, secret and attribution scan, hook scenarios in both language modes, `ask-free.ps1` against a local fake provider; `-Action Manifest` prints SHA-256 hashes) and a GitHub Actions workflow that runs it. Added `SECURITY.md` and `CONTRIBUTING.md`.
 - New on-demand references for `security-review`, `api-automation` and `azure-cloud`.
 - `ask-free.ps1` honours `ROGUEKIT_HOME` (state folder override, used by tests).
-- `commsatlas` moved out of the shipped plugin into the CommsAtlas repository as a project skill. Copyright holder is now "RogueKit Developers".
+- A project-specific skill moved out of the shipped plugin. Copyright holder is now "RogueKit Developers".
 
 ## 1.4.0
 
@@ -51,7 +58,7 @@
 
 ## 1.3.0
 
-- New `commsatlas` skill: architecture, build/test/release workflow (`--selftest`, `build.ps1 -Test`, `.run` installer, `BUILD-LOG.md`), and project rules (no live deploys without approval, read-only UniFi connector, tenant and auth safety, no real customer data) for coding and updating CommsAtlas.
+- A project-specific skill (removed from the pack in a later release).
 
 ## 1.2.1
 

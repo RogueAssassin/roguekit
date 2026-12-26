@@ -12,7 +12,7 @@ Plugin or theme? Minimum WordPress and PHP versions (plugin header `Requires PHP
 - **Nonces and capabilities** on every state-changing action: `check_admin_referer`/`wp_verify_nonce` and `current_user_can`. REST routes need a real `permission_callback` (never `__return_true` for private data) and `args` validation/sanitise callbacks. AJAX handlers: separate `wp_ajax_` and `wp_ajax_nopriv_` deliberately.
 - **Database**: `$wpdb->prepare()` for every query with variables; use `$wpdb->prefix`; avoid raw `LIKE` without `esc_like`.
 - Files: validate uploads (`wp_check_filetype_and_ext`), never `include` user-controlled paths, avoid `eval`/`unserialize` on input; keep `index.php` silence files and `defined('ABSPATH') || exit;` guards.
-- Secrets in `wp-config.php`/environment, never in the theme/plugin or repository. White-label/CRM tools hold customer data: minimise it, protect exports, support erasure/export hooks where relevant (privacy tools).
+- Secrets in `wp-config.php`/environment, never in the theme/plugin or repository. CRM and admin tools hold customer data: minimise it, protect exports, support erasure/export hooks where relevant (privacy tools).
 
 ## Structure and quality
 - Prefix everything (functions, classes, options, hooks, handles); namespace or class-based modules; load assets with `wp_enqueue_*` and version strings, only on pages that need them.

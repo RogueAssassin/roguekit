@@ -14,5 +14,5 @@ Agents are specialists that run in their own context and report back. They keep 
 ## Cost guidance
 
 - Each agent run costs its own tokens. Do not fan out several agents for a small task; ask before launching more than two.
-- Opus agents are for the single hard step. Return to Sonnet afterwards (`/model sonnet`).
+- `architect` and `deep-debugger` run on Opus at high effort, and Claude may call them on its own when a task matches. Opus agents are for the single hard step. Return to Sonnet afterwards (`/model sonnet`).
 - Agents always run on your Claude models. Small side tasks can be handed to free models with the `free-model-assist` skill (see [free-model-assist.md](free-model-assist.md)).

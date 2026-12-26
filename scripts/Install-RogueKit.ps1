@@ -325,6 +325,11 @@ function Invoke-Doctor {
         if ($perr -and $perr.Count -gt 0) { Out-Check 'FAIL' "Helper script has syntax errors: $rel" } else { Out-Check 'PASS' "Helper script parses: $(Split-Path -Leaf $sp)" }
     }
 
+    if (Test-Claude) {
+        $v = (Invoke-ClaudeCli @('--version')).Output
+        if ($v -match '(\d+\.\d+\.\d+)' -and [version]$Matches[1] -lt [version]'2.1.354') { Out-Check 'WARN' "Claude Code $($Matches[1]) is older than 2.1.354, needed for Sonnet 5.6 and Opus 5.6 (run: claude update)" }
+    }
+
     if ($env:ROGUEKIT_TOKEN_SAVER -eq 'off' -or $env:CLAUDEPACK_TOKEN_SAVER -eq 'off') { Out-Check 'WARN' 'Token saver is switched off by environment variable' }
     Write-Host ("Result: {0} failure(s)" -f $script:fail)
     if ($script:fail -gt 0) { exit 1 }

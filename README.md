@@ -110,7 +110,7 @@ Just run `.\scripts\Install-RogueKit.ps1`. It detects an old ClaudePack install,
 
 ## Using it
 
-1. Work normally. Claude starts on Sonnet (set it yourself with `/model sonnet`); the rules tell it to recommend Opus only for architecture, security-sensitive reasoning, big cross-cutting refactors, or a failure that survives two distinct fix attempts.
+1. Work normally. Start on Sonnet (`"model": "sonnet"` in `~/.claude/settings.json`, or `/model sonnet`). The rules tell Claude to hand the hard step to an Opus agent only for architecture, security-sensitive reasoning, big cross-cutting refactors, or a failure that survives two distinct fix attempts.
 2. For a real feature or bug, ask for `plan-and-verify`. For a design question, delegate to the `architect` agent. For a stubborn bug, use `deep-debugger`.
 3. Before `/clear` or when pausing, ask for `session-handoff`; resume later by asking it to read the handoff.
 4. If a session feels slow or costly, ask for `context-budget` and run `/context`.
@@ -118,7 +118,7 @@ Just run `.\scripts\Install-RogueKit.ps1`. It detects an old ClaudePack install,
 
 ### Model strategy
 
-Sonnet is the baseline. Escalate for one hard step with the Opus agents or `/model opus`, then return with `/model sonnet`. `/model opusplan` (Opus plans, Sonnet executes) is also available. RogueKit never changes your model or settings by itself.
+Sonnet is the baseline. Escalate for one hard step with the Opus agents or `/model opus`, then return with `/model sonnet`. `/model opusplan` (Opus plans, Sonnet executes) is also available. The `sonnet` and `opus` aliases resolve to Sonnet 5.6 and Opus 5.6 on the Anthropic API with Claude Code 2.1.354 or later (`claude update`). RogueKit never changes your main model or settings by itself.
 
 ## Optional extras
 
